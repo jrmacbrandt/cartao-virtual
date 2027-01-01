@@ -196,7 +196,8 @@ export default function App() {
 
             <div className="space-y-2.5 pt-1 px-1">
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug text-white">
-                Ajudo sua empresa a <span className="text-accent">vender mais</span>
+                Ajudo sua empresa a{' '}
+                <span className="text-accent">vender mais</span>
               </h1>
               <p className="text-white/85 text-xs sm:text-sm leading-relaxed font-normal">
                 Crio sites e sistemas sob medida e otimizo seu perfil no Google Meu Negócio, para
