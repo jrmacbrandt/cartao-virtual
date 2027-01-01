@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   MessageCircle,
   Mail,
@@ -77,14 +77,6 @@ const SOCIAL_LINKS = [
 ];
 
 export default function App() {
-  const ua =
-    typeof navigator !== 'undefined'
-      ? navigator.userAgent || navigator.vendor || ''
-      : '';
-  const isInAppBrowser = /Instagram|FBAN|FBAV/i.test(ua);
-  const [bannerDismissed, setBannerDismissed] = React.useState(false);
-  const showBanner = isInAppBrowser && !bannerDismissed;
-
   const containerVariants = {
     hidden: { opacity: 0, scale: 0.98 },
     visible: {
@@ -168,39 +160,6 @@ export default function App() {
 
       {/* Main Content Container */}
       <div className="relative z-10 w-full min-h-screen py-3 sm:py-8 px-3 sm:px-4 flex flex-col items-center justify-start sm:justify-center">
-        {/* Banner: Abrir no Navegador (aparece apenas dentro do Instagram/Facebook) */}
-        <AnimatePresence>
-          {showBanner && (
-            <motion.div
-              initial={{ opacity: 0, y: -80 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -80 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed top-0 left-0 right-0 z-50 bg-black border-b border-accent/40 shadow-2xl"
-            >
-              <div className="flex items-start gap-3 p-4">
-                <div className="flex-1">
-                  <p className="text-white font-black text-xs uppercase tracking-widest mb-1">
-                    Para melhor experiência
-                  </p>
-                  <p className="text-white/70 text-[11px] leading-snug">
-                    Toque nos <span className="text-white font-bold">3 pontos</span> no canto
-                    superior direito &rarr;{' '}
-                    <span className="text-accent font-bold">"Abrir no Chrome"</span>
-                  </p>
-                </div>
-                <button
-                  onClick={() => setBannerDismissed(true)}
-                  className="text-white/40 hover:text-white mt-0.5 min-w-[48px] min-h-[48px] flex items-center justify-center flex-shrink-0"
-                  aria-label="Fechar aviso"
-                >
-                  <span className="text-lg leading-none">&times;</span>
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         <motion.main
           variants={containerVariants}
           initial="hidden"
