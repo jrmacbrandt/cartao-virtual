@@ -10,7 +10,6 @@ import {
   Mail,
   Globe,
   UserPlus,
-  Instagram,
   Linkedin,
   Facebook,
   ChevronDown,
@@ -47,7 +46,7 @@ const SOLUTIONS = [
     title: 'Placas Inteligentes',
     description:
       'Placa NFC e QR Code da Atelier das Placas para o cliente avaliar sua empresa no Google encostando o celular.',
-    ctaLabel: 'Conhecer as placas',
+    ctaLabel: 'Conhecer o Atelier das Placas',
     ctaHref: PLACAS_HREF,
   },
 ];
@@ -59,11 +58,6 @@ const TRUST_ITEMS = [
 ];
 
 const SOCIAL_LINKS = [
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/jrbrandt.webdesigner',
-    icon: <Instagram className="w-5 h-5" />,
-  },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/jos%C3%A9-roberto-machado-brandt-1a424460',
